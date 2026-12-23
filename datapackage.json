@@ -1,0 +1,527 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+ "name": "fairswipe-surcharge-rules",
+ "title": "U.S. Credit Card Surcharge Laws by State",
+ "formerTitle": "FairSwipe State Credit Card Surcharge and Cash Discount Rules",
+ "version": "6.16",
+ "created": "2026-12-23T00:00:00Z",
+ "homepage": "https://fairswipe.co/data",
+ "id": "https://doi.org/10.5281/zenodo.25569428",
+ "description": "An open dataset of U.S. payment acceptance rules for merchants. Version 6.16 covers credit card surcharging and cash discounting in all 50 states, D.C. and the four major card networks.",
+ "keywords": [
+  "credit card surcharge",
+  "cash discount",
+  "surcharge laws by state",
+  "card network rules",
+  "payments",
+  "merchants",
+  "United States"
+ ],
+ "contributors": [
+  {
+   "title": "FairSwipe (FairSwipe.co)",
+   "path": "https://fairswipe.co/about",
+   "email": "info@fairswipe.co",
+   "roles": [
+    "creator"
+   ]
+  }
+ ],
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/",
+   "title": "Creative Commons Attribution 4.0"
+  }
+ ],
+ "notice": "FairSwipe.co's data and its own writing in these files are licensed under CC BY 4.0. The statute_excerpt column quotes state statutes and regulations word for word. That text is government text, not FairSwipe.co's writing, and FairSwipe.co claims no copyright in it. Quotes from card network rules and processor documents are not included in these files. They appear only on fairswipe.co, with FairSwipe.co's commentary. This data is general information, not legal advice. Visa, Mastercard, American Express and Discover are trademarks of their owners; FairSwipe is not affiliated with any of them.",
+ "citation": "FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.16 (2026-12-23). https://fairswipe.co/data",
+ "resources": [
+  {
+   "name": "states",
+   "path": "states.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "state_code",
+      "type": "string",
+      "description": "Two-letter postal code (DC for Washington, D.C.)."
+     },
+     {
+      "name": "iso_code",
+      "type": "string",
+      "description": "ISO 3166-2 code, such as US-FL."
+     },
+     {
+      "name": "state_name",
+      "type": "string",
+      "description": "State name."
+     },
+     {
+      "name": "short_answer",
+      "type": "string",
+      "description": "The plain answer shown on the state's page on fairswipe.co. It covers state law and court rulings only (not the card networks' rules), and it is not legal advice.",
+      "constraints": {
+       "enum": [
+        "Yes",
+        "Yes, with limits",
+        "Yes, with conditions",
+        "No",
+        "Yes, ban struck down",
+        "Unsettled, ban partly blocked"
+       ]
+      }
+     },
+     {
+      "name": "surcharge_status",
+      "type": "string",
+      "description": "What state law says about adding a surcharge to a credit card sale: Permitted (Network Rules Only), Permitted, with limitations, Prohibited, or Enjoined / Unenforceable. It describes state law only. The card networks' rules and federal law apply separately (see How to Read the Status Fields in the README).",
+      "constraints": {
+       "enum": [
+        "Permitted (Network Rules Only)",
+        "Permitted, with limitations",
+        "Prohibited",
+        "Enjoined / Unenforceable"
+       ]
+      }
+     },
+     {
+      "name": "cap_structure",
+      "type": "string",
+      "description": "How the state caps a surcharge, if it does: a fixed percentage, the merchant's cost, a choice or the lesser of the two, or none (the card networks' caps apply). Not applicable (Prohibited) where the state bans surcharges.",
+      "constraints": {
+       "enum": [
+        "None (Network Cap Applies)",
+        "Actual Cost Only",
+        "Fixed Percentage",
+        "Lesser of Fixed % or Actual Cost",
+        "Choice of Fixed % or Actual Cost",
+        "Not applicable (Prohibited)"
+       ]
+      }
+     },
+     {
+      "name": "max_surcharge_rate",
+      "type": "number",
+      "description": "The state's percentage cap as a decimal (0.02 is 2%). Empty where the state sets none."
+     },
+     {
+      "name": "cash_discount_status",
+      "type": "string",
+      "description": "Whether state law allows a cash discount program, and with what limits.",
+      "constraints": {
+       "enum": [
+        "Permitted",
+        "Permitted, with limitations",
+        "Restricted"
+       ]
+      }
+     },
+     {
+      "name": "debit_surcharge_banned_by_state",
+      "type": "boolean",
+      "description": "true where state law itself bans a surcharge on debit cards. The card networks ban it everywhere."
+     },
+     {
+      "name": "disclosure_strictness",
+      "type": "string",
+      "description": "What notice state law adds to the card networks' sign and receipt rules. Not applicable (Prohibited) where the state bans surcharges.",
+      "constraints": {
+       "enum": [
+        "Total Credit Price Required",
+        "Specific Statutory Signage",
+        "General Upfront Disclosure",
+        "Network Rules Only",
+        "Not applicable (Prohibited)"
+       ]
+      }
+     },
+     {
+      "name": "enforcement_status",
+      "type": "string",
+      "description": "Whether the state's rule is in force: Active, Enjoined (a court has blocked enforcement, which may cover only the parties to the case), Pending or Not applicable (the FairSwipe team has not found a state surcharge statute to enforce).",
+      "constraints": {
+       "enum": [
+        "Active",
+        "Enjoined",
+        "Pending",
+        "Not applicable"
+       ]
+      }
+     },
+     {
+      "name": "summary",
+      "type": "string",
+      "description": "FairSwipe's plain-English summary of the row, in its own words."
+     },
+     {
+      "name": "caveat",
+      "type": "string",
+      "description": "What the doubt is, where the sources leave room for doubt. Empty where the answer is clear."
+     },
+     {
+      "name": "statute_excerpt",
+      "type": "string",
+      "description": "The key passage of the state statute or regulation the answer rests on, word for word. Empty where the primary source is not a statute or regulation. Government text, not FairSwipe's writing (see NOTICE.md)."
+     },
+     {
+      "name": "primary_citation",
+      "type": "string",
+      "description": "The statute, regulation, ruling or rule the answer rests on."
+     },
+     {
+      "name": "primary_source_url",
+      "type": "string",
+      "description": "Where to read that source. It matches the url column of one row in sources.csv, which joins the two files."
+     },
+     {
+      "name": "effective_date",
+      "type": "date",
+      "description": "When the rule took effect, where known."
+     },
+     {
+      "name": "last_verified_date",
+      "type": "date",
+      "description": "When the FairSwipe team last checked the row against its sources. A row can be older than the release date."
+     },
+     {
+      "name": "canonical_url",
+      "type": "string",
+      "description": "The row's page on fairswipe.co."
+     }
+    ],
+    "primaryKey": [
+     "state_code"
+    ]
+   }
+  },
+  {
+   "name": "card_networks",
+   "path": "card_networks.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "network_code",
+      "type": "string",
+      "description": "Short code for the card network."
+     },
+     {
+      "name": "network_name",
+      "type": "string",
+      "description": "Card network name."
+     },
+     {
+      "name": "surcharge_status",
+      "type": "string",
+      "description": "What the card network's rules say about adding a surcharge to a credit card sale. It describes the network's rules only. State law applies separately.",
+      "constraints": {
+       "enum": [
+        "Permitted (Network Rules Only)",
+        "Permitted, with limitations",
+        "Prohibited",
+        "Enjoined / Unenforceable"
+       ]
+      }
+     },
+     {
+      "name": "max_surcharge_rate",
+      "type": "number",
+      "description": "The network's percentage cap as a decimal (0.03 is 3%). Empty where the network sets no fixed percentage."
+     },
+     {
+      "name": "is_parity_required",
+      "type": "boolean",
+      "description": "true where the network requires the same surcharge on its cards as on competing brands that cost the same or more."
+     },
+     {
+      "name": "allows_debit_prepaid_surcharge",
+      "type": "boolean",
+      "description": "true where the network allows a surcharge on debit or prepaid cards (false for all four)."
+     },
+     {
+      "name": "advance_notice_days",
+      "type": "integer",
+      "description": "Days of notice the network requires before a merchant starts surcharging. Empty where it sets none."
+     },
+     {
+      "name": "certainty",
+      "type": "string",
+      "description": "Clear, or See caveat where the sources leave room for doubt. The caveat column says what the doubt is.",
+      "constraints": {
+       "enum": [
+        "Clear",
+        "See caveat",
+        "Unsettled, see caveat"
+       ]
+      }
+     },
+     {
+      "name": "summary",
+      "type": "string",
+      "description": "FairSwipe's plain-English summary of the row, in its own words."
+     },
+     {
+      "name": "caveat",
+      "type": "string",
+      "description": "What the doubt is, where the sources leave room for doubt. Empty where the answer is clear."
+     },
+     {
+      "name": "primary_citation",
+      "type": "string",
+      "description": "The network rule or processor document the answer rests on."
+     },
+     {
+      "name": "primary_source_url",
+      "type": "string",
+      "description": "Where to read that source. It matches the url column of one row in sources.csv, which joins the two files."
+     },
+     {
+      "name": "last_verified_date",
+      "type": "date",
+      "description": "When the FairSwipe team last checked the row against its sources. A row can be older than the release date."
+     },
+     {
+      "name": "canonical_url",
+      "type": "string",
+      "description": "The row's page on fairswipe.co."
+     }
+    ],
+    "primaryKey": [
+     "network_code"
+    ]
+   }
+  },
+  {
+   "name": "notes",
+   "path": "notes.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "note_id",
+      "type": "string",
+      "description": "Note identifier."
+     },
+     {
+      "name": "place_code",
+      "type": "string",
+      "description": "The state, D.C., card network (VISA, MC, AMEX, DISC) or ALL the note belongs to."
+     },
+     {
+      "name": "place_name",
+      "type": "string",
+      "description": "Its name."
+     },
+     {
+      "name": "note_type",
+      "type": "string",
+      "description": "What kind of note: government exemption, sources differ, city rule, industry rule, federal law, pending change, cash discount program, or online or business sales.",
+      "constraints": {
+       "enum": [
+        "Government exemption",
+        "Sources differ",
+        "City rule",
+        "Industry rule",
+        "Federal law",
+        "Pending change",
+        "Cash discount program",
+        "Online or business sales"
+       ]
+      }
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "description": "The note's heading."
+     },
+     {
+      "name": "summary",
+      "type": "string",
+      "description": "FairSwipe's plain-English summary of the row, in its own words."
+     },
+     {
+      "name": "source_id",
+      "type": "string",
+      "description": "The source in sources.csv."
+     },
+     {
+      "name": "effective_date",
+      "type": "date",
+      "description": "When the rule took effect, where known."
+     },
+     {
+      "name": "last_verified_date",
+      "type": "date",
+      "description": "When the FairSwipe team last checked the row against its sources. A row can be older than the release date."
+     },
+     {
+      "name": "canonical_url",
+      "type": "string",
+      "description": "The row's page on fairswipe.co."
+     }
+    ],
+    "primaryKey": [
+     "note_id"
+    ],
+    "foreignKeys": [
+     {
+      "fields": [
+       "source_id"
+      ],
+      "reference": {
+       "resource": "sources",
+       "fields": [
+        "source_id"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "sources",
+   "path": "sources.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "source_id",
+      "type": "string",
+      "description": "The source in sources.csv."
+     },
+     {
+      "name": "source_type",
+      "type": "string",
+      "description": "Statute, Regulation, Court_Case, Agency_Guidance, Network_Rule, Acquirer_Doc or Tracker.",
+      "constraints": {
+       "enum": [
+        "Statute",
+        "Regulation",
+        "Court_Case",
+        "Agency_Guidance",
+        "Network_Rule",
+        "Acquirer_Doc",
+        "Tracker"
+       ]
+      }
+     },
+     {
+      "name": "citation",
+      "type": "string",
+      "description": "The formal citation."
+     },
+     {
+      "name": "plain_citation",
+      "type": "string",
+      "description": "The citation in plain words."
+     },
+     {
+      "name": "url",
+      "type": "string",
+      "description": "Where to read the source (public pages only)."
+     },
+     {
+      "name": "last_checked_date",
+      "type": "date",
+      "description": "When the source was last read."
+     }
+    ],
+    "primaryKey": [
+     "source_id"
+    ]
+   }
+  },
+  {
+   "name": "changelog",
+   "path": "changelog.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "change_id",
+      "type": "string",
+      "description": "Change identifier."
+     },
+     {
+      "name": "change_date",
+      "type": "date",
+      "description": "When the change took effect or was confirmed."
+     },
+     {
+      "name": "place_code",
+      "type": "string",
+      "description": "The state, D.C., card network (VISA, MC, AMEX, DISC) or ALL the note belongs to."
+     },
+     {
+      "name": "place_name",
+      "type": "string",
+      "description": "Its name."
+     },
+     {
+      "name": "change_type",
+      "type": "string",
+      "description": "What kind of change: a new law, an amendment, a court ruling, guidance, a network rule update or a verification update.",
+      "constraints": {
+       "enum": [
+        "Enacted",
+        "Repealed",
+        "Court_Ruling",
+        "AG_Rule",
+        "Network_Update",
+        "Verification_Update"
+       ]
+      }
+     },
+     {
+      "name": "headline",
+      "type": "string",
+      "description": "The change in one line."
+     },
+     {
+      "name": "summary",
+      "type": "string",
+      "description": "FairSwipe's plain-English summary of the row, in its own words."
+     },
+     {
+      "name": "source_id",
+      "type": "string",
+      "description": "The source in sources.csv."
+     },
+     {
+      "name": "canonical_url",
+      "type": "string",
+      "description": "The row's page on fairswipe.co."
+     }
+    ],
+    "primaryKey": [
+     "change_id"
+    ],
+    "foreignKeys": [
+     {
+      "fields": [
+       "source_id"
+      ],
+      "reference": {
+       "resource": "sources",
+       "fields": [
+        "source_id"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

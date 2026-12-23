@@ -1,0 +1,115 @@
+# U.S. Credit Card Surcharge Laws by State (6.16)
+
+An open dataset of U.S. payment acceptance rules for merchants. Version 6.16 covers credit card surcharging and cash discounting in all 50 states, D.C. and the four major card networks.
+
+From FairSwipe (FairSwipe.co). Released December 23, 2026. Each row carries its own last_verified_date, and a row can be older than the release. Until version 6.12 this dataset was titled "FairSwipe State Credit Card Surcharge and Cash Discount Rules".
+
+Visit https://fairswipe.co/data to view the current version of the data, and https://fairswipe.co/states for each state's full answer with its sources.
+
+## At a Glance (as of December 2026)
+
+- 3 states ban credit card surcharges (Connecticut, Maine and Massachusetts).
+- 3 states have a surcharge ban that a court has blocked, in whole or for the merchants who sued (California, Florida and Texas).
+- 7 states allow surcharges with limits or conditions set by state law.
+- 37 states and D.C. leave surcharges to the card networks' rules.
+- 5 states ban surcharges on debit cards in state law (Colorado, Connecticut, Louisiana, Maine and Texas). The card networks ban them everywhere.
+- 3 states set their own percentage cap.
+
+Counted from states.csv. Each state's page on fairswipe.co shows the sources and the full answer.
+
+## A Sample of states.csv
+
+One row for each short_answer value (6 of the 19 columns):
+
+| state_name | short_answer | surcharge_status | max_surcharge_rate | debit_surcharge_banned_by_state | last_verified_date |
+| --- | --- | --- | --- | --- | --- |
+| Alabama | Yes | Permitted (Network Rules Only) |  | false | 2026-12-19 |
+| Colorado | Yes, with limits | Permitted, with limitations | 0.0200 | true | 2026-12-19 |
+| Kansas | Yes, with conditions | Permitted, with limitations |  | false | 2026-12-19 |
+| Connecticut | No | Prohibited |  | true | 2026-12-19 |
+| Florida | Yes, ban struck down | Enjoined / Unenforceable |  | false | 2026-12-19 |
+| California | Unsettled, ban partly blocked | Enjoined / Unenforceable |  | false | 2026-12-19 |
+
+## The Files
+
+- `states.csv`: one row per state and D.C. (51 rows, 19 columns), with FairSwipe's summary, any caveat and the statute text the answer rests on.
+- `states.json`: the same rows as JSON.
+- `card_networks.csv`: one row per card network (4 rows).
+- `notes.csv`: the 33 notes on fairswipe.co (exemptions, sources that differ, city and industry rules, pending changes and more).
+- `sources.csv`: every source cited (97), with its address and the date it was last read.
+- `changelog.csv`: every dated change (31).
+- `data_dictionary.csv`: what each column in each file means, with its type and allowed values.
+- `datapackage.json`: a Frictionless Data descriptor (columns, types, allowed values, table keys, license and notice).
+- `CITATION.cff`: citation details for reference managers.
+- `LICENSE.md`: the full text of the license (CC BY 4.0).
+- `NOTICE.md`: what the license covers, for each kind of content.
+- `SHA256SUMS`: checksums for every file in this release.
+
+All of these files are also in one zip: https://fairswipe.co/data/credit-card-surcharge-laws-by-state.zip
+
+## How to Load the Files
+
+The CSV files are UTF-8 with a header row. An empty cell means the column does not apply to that row or holds no value. In Python:
+
+    import pandas as pd
+    states = pd.read_csv("https://fairswipe.co/data/states.csv")
+
+states.json holds the same rows with real numbers, true or false and null. datapackage.json and data_dictionary.csv give every column's type, meaning and allowed values. The tables join in two ways: notes.csv and changelog.csv point to sources.csv through source_id, and primary_source_url in states.csv and card_networks.csv matches url in sources.csv.
+
+## How to Cite
+
+FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.16 (2026-12-23). https://fairswipe.co/data
+
+The permanent identifier (DOI) for this version is https://doi.org/10.5281/zenodo.25569428 and it never changes.
+
+Please credit FairSwipe and, where you can, link to https://fairswipe.co/data or the state's page (the canonical_url column). CITATION.cff has the same details for reference managers.
+
+## How to Read the Status Fields
+
+surcharge_status describes state law only. The card networks' rules (card_networks.csv) and federal law apply to every sale as well. A merchant's surcharge has to comply with all of them. "Enjoined / Unenforceable" means a court has blocked the state's ban. For some states the ruling covers only the merchants who sued, and the caveat column says so. It is not a statement that surcharging is allowed everywhere.
+
+short_answer gives the same answer in plain words, as each state's page shows it:
+
+- Yes: FairSwipe found no state statute that bans or caps credit card surcharges, so the card networks' rules govern.
+- Yes, with limits: state law caps the surcharge or bans it on debit cards.
+- Yes, with conditions: state law only requires disclosure.
+- No: state law bans credit card surcharges.
+- Yes, ban struck down: a court struck down the state's ban. The statute is still in the state's legal code.
+- Unsettled, ban partly blocked: a court blocked the ban only for the merchants who sued.
+
+Both columns cover state law and court rulings only. The card networks' rules apply as well.
+
+## Known Limits
+
+- The answers cover state law and the card networks' published rules. Federal law, city ordinances and a merchant's processor agreement can add rules. notes.csv covers the federal rules and some large cities.
+- Where FairSwipe found no state statute on credit card surcharges, the summary says so.
+- Most of those summaries also name the statute table kept by the National Conference of State Legislatures (NCSL). FairSwipe uses that table as a secondary check only. It is not a primary source, and it may not reflect recent laws.
+- A court ruling can cover only the merchants who sued. The caveat column says so (California and Texas).
+- Discover's operating regulations are not public, so the Discover row rests on processor documents and its certainty is "See caveat".
+- Rows are checked on different dates. Use each row's last_verified_date, not the release date.
+
+## Release History
+
+- **6.16** (2026-12-23): This version has a permanent identifier (DOI), and the dataset is archived on Zenodo. The citation file, the data package and the README carry it. No answer, source or column changed.
+- **6.15** (2026-12-22): LICENSE.md now holds the full text of the Creative Commons Attribution 4.0 license, so data sites can recognize it. What the license covers, by kind of content, moved to a new file, NOTICE.md. The wording of those terms did not change. No answer, source or column changed.
+- **6.14** (2026-12-22): Wording only. The README and the column notes were tightened. No answer, source or column changed.
+- **6.13** (2026-12-22): The dataset has a new name, U.S. Credit Card Surcharge Laws by State. states.csv and states.json add a short_answer column. "N/A" is now written out as "Not applicable". states.json holds numbers, true or false and null. One zip holds every file. No answer or source changed.
+- **6.12** (2026-12-22): No answer, source or file changed. FairSwipe's data and its documentation now live in one place, and every count and version in them is filled in from the data.
+- **6.11** (2026-12-22): Two Mastercard documents join the sources, a note says where Mastercard's rulebook and its registration page differ on notice, and the citation to the Mastercard Rules names the right chapter. No answer changed.
+- **6.10** (2026-12-22): No answer, source or file changed. The page at fairswipe.co/data was redesigned, and the version label follows the Data Kit.
+- **6.9** (2026-12-21): The download adds notes.csv, sources.csv, changelog.csv, data_dictionary.csv, CITATION.cff and SHA256SUMS, and each state row adds FairSwipe's summary, any caveat and the statute text the answer rests on. Notes on exemptions, sources that differ and city rules now end with what they mean for an ordinary merchant. The Discover entry no longer lists a Fiserv source. No answer changed.
+- **6.0 to 6.8** (2026-12-20): The download held states.csv, states.json and card_networks.csv for all 50 states, D.C. and the four major card networks. The version label followed each Data Kit release from 6.0 to 6.8.
+
+## How the Data Is Checked
+
+Each answer rests on official sources (state statutes, Attorney General guidance, court rulings and the card networks' published rules) and quotes the key passage. Sources are read again on a regular schedule, and substantive changes are dated in changelog.csv. Methodology: https://fairswipe.co/methodology.
+
+## License
+
+This dataset is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). The full license text is in LICENSE.md.
+
+FairSwipe.co's data and its own writing in these files are licensed under CC BY 4.0. The statute_excerpt column quotes state statutes and regulations word for word. That text is government text, not FairSwipe.co's writing, and FairSwipe.co claims no copyright in it. Quotes from card network rules and processor documents are not included in these files. They appear only on fairswipe.co, with FairSwipe.co's commentary. These terms are also in NOTICE.md.
+
+Visa, Mastercard, American Express and Discover are trademarks of their owners; FairSwipe is not affiliated with any of them.
+
+This data is general information, not legal advice. Corrections and questions: info@fairswipe.co.
