@@ -3,11 +3,11 @@
  "name": "fairswipe-surcharge-rules",
  "title": "U.S. Credit Card Surcharge Laws by State",
  "formerTitle": "FairSwipe State Credit Card Surcharge and Cash Discount Rules",
- "version": "6.16",
- "created": "2026-12-23T00:00:00Z",
+ "version": "6.17",
+ "created": "2026-12-24T00:00:00Z",
  "homepage": "https://fairswipe.co/data",
- "id": "https://doi.org/10.5281/zenodo.25569428",
- "description": "An open dataset of U.S. payment acceptance rules for merchants. Version 6.16 covers credit card surcharging and cash discounting in all 50 states, D.C. and the four major card networks.",
+ "id": "https://doi.org/10.5281/zenodo.25616145",
+ "description": "An open dataset of U.S. payment acceptance rules for merchants. Version 6.17 covers credit card surcharging and cash discounting in all 50 states, D.C. and the four major card networks.",
  "keywords": [
   "credit card surcharge",
   "cash discount",
@@ -35,7 +35,7 @@
   }
  ],
  "notice": "FairSwipe.co's data and its own writing in these files are licensed under CC BY 4.0. The statute_excerpt column quotes state statutes and regulations word for word. That text is government text, not FairSwipe.co's writing, and FairSwipe.co claims no copyright in it. Quotes from card network rules and processor documents are not included in these files. They appear only on fairswipe.co, with FairSwipe.co's commentary. This data is general information, not legal advice. Visa, Mastercard, American Express and Discover are trademarks of their owners; FairSwipe is not affiliated with any of them.",
- "citation": "FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.16 (2026-12-23). https://fairswipe.co/data",
+ "citation": "FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.17 (2026-12-24). https://fairswipe.co/data",
  "resources": [
   {
    "name": "states",
@@ -91,7 +91,7 @@
      {
       "name": "cap_structure",
       "type": "string",
-      "description": "How the state caps a surcharge, if it does: a fixed percentage, the merchant's cost, a choice or the lesser of the two, or none (the card networks' caps apply). Not applicable (Prohibited) where the state bans surcharges.",
+      "description": "How the state caps a surcharge, if it does: a fixed percentage, the merchant's cost, a choice or the lesser of the two, or none (the card networks' caps apply). Not applicable (Prohibited) where the state bans surcharges. It covers caps set by law: what the Attorneys General of Georgia, Nevada and Tennessee say about keeping a surcharge to the merchant's cost is in the summary.",
       "constraints": {
        "enum": [
         "None (Network Cap Applies)",
@@ -121,6 +121,19 @@
       }
      },
      {
+      "name": "cash_discount_answer",
+      "type": "string",
+      "description": "The plain answer on cash discounts shown on the state's page on fairswipe.co. Limits are a number, such as a percentage. Conditions are notices or disclosures the state adds to federal law.",
+      "constraints": {
+       "enum": [
+        "Yes",
+        "Yes, with limits",
+        "Yes, with conditions",
+        "Restricted"
+       ]
+      }
+     },
+     {
       "name": "debit_surcharge_banned_by_state",
       "type": "boolean",
       "description": "true where state law itself bans a surcharge on debit cards. The card networks ban it everywhere."
@@ -128,13 +141,26 @@
      {
       "name": "disclosure_strictness",
       "type": "string",
-      "description": "What notice state law adds to the card networks' sign and receipt rules. Not applicable (Prohibited) where the state bans surcharges.",
+      "description": "What notice the state adds to the card networks' sign and receipt rules. notice_basis says where it comes from. Not applicable (Prohibited) where the state bans surcharges.",
       "constraints": {
        "enum": [
         "Total Credit Price Required",
         "Specific Statutory Signage",
         "General Upfront Disclosure",
         "Network Rules Only",
+        "Not applicable (Prohibited)"
+       ]
+      }
+     },
+     {
+      "name": "notice_basis",
+      "type": "string",
+      "description": "Where the notice rule in disclosure_strictness comes from: State law, Attorney General guidance (what the office asks for, not a statute), Card network rules (the state adds nothing) or Not applicable (Prohibited).",
+      "constraints": {
+       "enum": [
+        "State law",
+        "Attorney General guidance",
+        "Card network rules",
         "Not applicable (Prohibited)"
        ]
       }

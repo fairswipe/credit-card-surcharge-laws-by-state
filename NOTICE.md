@@ -1,6 +1,6 @@
 # Notice
 
-U.S. Credit Card Surcharge Laws by State (6.16), by FairSwipe (FairSwipe.co).
+U.S. Credit Card Surcharge Laws by State (6.17), by FairSwipe (FairSwipe.co).
 
 FairSwipe.co's data and its own writing in these files are licensed under CC BY 4.0. Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
 

@@ -1,8 +1,8 @@
-# U.S. Credit Card Surcharge Laws by State (6.16)
+# U.S. Credit Card Surcharge Laws by State (6.17)
 
-An open dataset of U.S. payment acceptance rules for merchants. Version 6.16 covers credit card surcharging and cash discounting in all 50 states, D.C. and the four major card networks.
+An open dataset of U.S. payment acceptance rules for merchants. Version 6.17 covers credit card surcharging and cash discounting in all 50 states, D.C. and the four major card networks.
 
-From FairSwipe (FairSwipe.co). Released December 23, 2026. Each row carries its own last_verified_date, and a row can be older than the release. Until version 6.12 this dataset was titled "FairSwipe State Credit Card Surcharge and Cash Discount Rules".
+From FairSwipe (FairSwipe.co). Released December 24, 2026. Each row carries its own last_verified_date, and a row can be older than the release. Until version 6.12 this dataset was titled "FairSwipe State Credit Card Surcharge and Cash Discount Rules".
 
 Visit https://fairswipe.co/data to view the current version of the data, and https://fairswipe.co/states for each state's full answer with its sources.
 
@@ -19,7 +19,7 @@ Counted from states.csv. Each state's page on fairswipe.co shows the sources and
 
 ## A Sample of states.csv
 
-One row for each short_answer value (6 of the 19 columns):
+One row for each short_answer value (6 of the 21 columns):
 
 | state_name | short_answer | surcharge_status | max_surcharge_rate | debit_surcharge_banned_by_state | last_verified_date |
 | --- | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ One row for each short_answer value (6 of the 19 columns):
 
 ## The Files
 
-- `states.csv`: one row per state and D.C. (51 rows, 19 columns), with FairSwipe's summary, any caveat and the statute text the answer rests on.
+- `states.csv`: one row per state and D.C. (51 rows, 21 columns), with FairSwipe's summary, any caveat and the statute text the answer rests on.
 - `states.json`: the same rows as JSON.
 - `card_networks.csv`: one row per card network (4 rows).
 - `notes.csv`: the 33 notes on fairswipe.co (exemptions, sources that differ, city and industry rules, pending changes and more).
@@ -56,11 +56,15 @@ The CSV files are UTF-8 with a header row. An empty cell means the column does n
 
 states.json holds the same rows with real numbers, true or false and null. datapackage.json and data_dictionary.csv give every column's type, meaning and allowed values. The tables join in two ways: notes.csv and changelog.csv point to sources.csv through source_id, and primary_source_url in states.csv and card_networks.csv matches url in sources.csv.
 
+## Use It in Claude or ChatGPT
+
+You can also look up this data with the FairSwipe Connector (https://fairswipe.co/connector). Add https://mcp.fairswipe.co/mcp as a custom connector in Claude or ChatGPT, then ask about a state or a card network. It needs no account or login. The code is at https://github.com/fairswipe/connector.
+
 ## How to Cite
 
-FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.16 (2026-12-23). https://fairswipe.co/data
+FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.17 (2026-12-24). https://fairswipe.co/data
 
-The permanent identifier (DOI) for this version is https://doi.org/10.5281/zenodo.25569428 and it never changes.
+The permanent identifier (DOI) for this version is https://doi.org/10.5281/zenodo.25616145 and it never changes.
 
 Please credit FairSwipe and, where you can, link to https://fairswipe.co/data or the state's page (the canonical_url column). CITATION.cff has the same details for reference managers.
 
@@ -90,6 +94,7 @@ Both columns cover state law and court rulings only. The card networks' rules ap
 
 ## Release History
 
+- **6.17** (2026-12-24): states.csv and states.json add two columns. notice_basis says whether a state's notice rule comes from state law, Attorney General guidance or the card networks. cash_discount_answer gives the plain cash discount answer each state's page shows. The notes on disclosure_strictness and cap_structure now say how Georgia, Nevada and Tennessee are handled. The README says how to use the data in Claude or ChatGPT. No answer or source changed.
 - **6.16** (2026-12-23): This version has a permanent identifier (DOI), and the dataset is archived on Zenodo. The citation file, the data package and the README carry it. No answer, source or column changed.
 - **6.15** (2026-12-22): LICENSE.md now holds the full text of the Creative Commons Attribution 4.0 license, so data sites can recognize it. What the license covers, by kind of content, moved to a new file, NOTICE.md. The wording of those terms did not change. No answer, source or column changed.
 - **6.14** (2026-12-22): Wording only. The README and the column notes were tightened. No answer, source or column changed.
