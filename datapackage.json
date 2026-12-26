@@ -3,11 +3,11 @@
  "name": "fairswipe-surcharge-rules",
  "title": "U.S. Credit Card Surcharge Laws by State",
  "formerTitle": "FairSwipe State Credit Card Surcharge and Cash Discount Rules",
- "version": "6.17",
- "created": "2026-12-24T00:00:00Z",
+ "version": "6.18",
+ "created": "2026-12-26T00:00:00Z",
  "homepage": "https://fairswipe.co/data",
- "id": "https://doi.org/10.5281/zenodo.25616145",
- "description": "An open dataset of U.S. payment acceptance rules for merchants. Version 6.17 covers credit card surcharging and cash discounting in all 50 states, D.C. and the four major card networks.",
+ "id": "https://doi.org/10.5281/zenodo.25661181",
+ "description": "An open dataset of U.S. payment acceptance rules for merchants. Version 6.18 covers credit card surcharging and cash discounting in all 50 states, D.C., Puerto Rico and the four major card networks.",
  "keywords": [
   "credit card surcharge",
   "cash discount",
@@ -35,7 +35,7 @@
   }
  ],
  "notice": "FairSwipe.co's data and its own writing in these files are licensed under CC BY 4.0. The statute_excerpt column quotes state statutes and regulations word for word. That text is government text, not FairSwipe.co's writing, and FairSwipe.co claims no copyright in it. Quotes from card network rules and processor documents are not included in these files. They appear only on fairswipe.co, with FairSwipe.co's commentary. This data is general information, not legal advice. Visa, Mastercard, American Express and Discover are trademarks of their owners; FairSwipe is not affiliated with any of them.",
- "citation": "FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.17 (2026-12-24). https://fairswipe.co/data",
+ "citation": "FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.18 (2026-12-26). https://fairswipe.co/data",
  "resources": [
   {
    "name": "states",
@@ -48,7 +48,7 @@
      {
       "name": "state_code",
       "type": "string",
-      "description": "Two-letter postal code (DC for Washington, D.C.)."
+      "description": "Two-letter postal code (DC for Washington, D.C., PR for Puerto Rico)."
      },
      {
       "name": "iso_code",
@@ -111,12 +111,13 @@
      {
       "name": "cash_discount_status",
       "type": "string",
-      "description": "Whether state law allows a cash discount program, and with what limits.",
+      "description": "Whether state law allows a cash discount program, and with what limits. Prohibited can rest on a court ruling. The caveat column says so.",
       "constraints": {
        "enum": [
         "Permitted",
         "Permitted, with limitations",
-        "Restricted"
+        "Restricted",
+        "Prohibited"
        ]
       }
      },
@@ -129,14 +130,15 @@
         "Yes",
         "Yes, with limits",
         "Yes, with conditions",
-        "Restricted"
+        "Restricted",
+        "No"
        ]
       }
      },
      {
       "name": "debit_surcharge_banned_by_state",
       "type": "boolean",
-      "description": "true where state law itself bans a surcharge on debit cards. The card networks ban it everywhere."
+      "description": "true where state law itself bans a surcharge on debit cards. Visa, Mastercard and Discover ban it everywhere. The American Express rules do not address it directly."
      },
      {
       "name": "disclosure_strictness",
@@ -268,7 +270,7 @@
      {
       "name": "allows_debit_prepaid_surcharge",
       "type": "boolean",
-      "description": "true where the network allows a surcharge on debit or prepaid cards (false for all four)."
+      "description": "true where the network allows a surcharge on debit or prepaid cards. false where its rules bar one. Empty where they do not address it directly (American Express)."
      },
      {
       "name": "advance_notice_days",

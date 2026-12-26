@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this data, please cite it as below and link to https://fairswipe.co/data so readers can find the current version."
 type: dataset
 title: "U.S. Credit Card Surcharge Laws by State"
-abstract: "An open dataset of U.S. payment acceptance rules for merchants. Version 6.17 covers credit card surcharging and cash discounting in all 50 states, D.C. and the four major card networks."
+abstract: "An open dataset of U.S. payment acceptance rules for merchants. Version 6.18 covers credit card surcharging and cash discounting in all 50 states, D.C., Puerto Rico and the four major card networks."
 authors:
   - name: "FairSwipe (FairSwipe.co)"
     website: "https://fairswipe.co"
@@ -10,9 +10,9 @@ authors:
 contact:
   - name: "FairSwipe (FairSwipe.co)"
     email: "info@fairswipe.co"
-version: "6.17"
-date-released: 2026-12-24
-doi: "10.5281/zenodo.25616145"
+version: "6.18"
+date-released: 2026-12-26
+doi: "10.5281/zenodo.25661181"
 url: "https://fairswipe.co/data"
 license: CC-BY-4.0
 keywords:

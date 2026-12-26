@@ -1,19 +1,20 @@
-# U.S. Credit Card Surcharge Laws by State (6.17)
+# U.S. Credit Card Surcharge Laws by State (6.18)
 
-An open dataset of U.S. payment acceptance rules for merchants. Version 6.17 covers credit card surcharging and cash discounting in all 50 states, D.C. and the four major card networks.
+An open dataset of U.S. payment acceptance rules for merchants. Version 6.18 covers credit card surcharging and cash discounting in all 50 states, D.C., Puerto Rico and the four major card networks.
 
-From FairSwipe (FairSwipe.co). Released December 24, 2026. Each row carries its own last_verified_date, and a row can be older than the release. Until version 6.12 this dataset was titled "FairSwipe State Credit Card Surcharge and Cash Discount Rules".
+From FairSwipe (FairSwipe.co). Released December 26, 2026. Each row carries its own last_verified_date, and a row can be older than the release. Until version 6.12 this dataset was titled "FairSwipe State Credit Card Surcharge and Cash Discount Rules".
 
 Visit https://fairswipe.co/data to view the current version of the data, and https://fairswipe.co/states for each state's full answer with its sources.
 
 ## At a Glance (as of December 2026)
 
-- 3 states ban credit card surcharges (Connecticut, Maine and Massachusetts).
+- 3 states and Puerto Rico ban credit card surcharges (Connecticut, Maine, Massachusetts and Puerto Rico).
 - 3 states have a surcharge ban that a court has blocked, in whole or for the merchants who sued (California, Florida and Texas).
 - 7 states allow surcharges with limits or conditions set by state law.
 - 37 states and D.C. leave surcharges to the card networks' rules.
-- 5 states ban surcharges on debit cards in state law (Colorado, Connecticut, Louisiana, Maine and Texas). The card networks ban them everywhere.
+- 5 states and Puerto Rico ban surcharges on debit cards by law (Colorado, Connecticut, Louisiana, Maine, Puerto Rico and Texas). Visa, Mastercard and Discover ban them everywhere.
 - 3 states set their own percentage cap.
+- Puerto Rico is the only place in this data where the cash discount answer is No.
 
 Counted from states.csv. Each state's page on fairswipe.co shows the sources and the full answer.
 
@@ -32,12 +33,12 @@ One row for each short_answer value (6 of the 21 columns):
 
 ## The Files
 
-- `states.csv`: one row per state and D.C. (51 rows, 21 columns), with FairSwipe's summary, any caveat and the statute text the answer rests on.
+- `states.csv`: one row for each state, D.C. and Puerto Rico (52 rows, 21 columns), with FairSwipe's summary, any caveat and the statute text the answer rests on.
 - `states.json`: the same rows as JSON.
 - `card_networks.csv`: one row per card network (4 rows).
-- `notes.csv`: the 33 notes on fairswipe.co (exemptions, sources that differ, city and industry rules, pending changes and more).
-- `sources.csv`: every source cited (97), with its address and the date it was last read.
-- `changelog.csv`: every dated change (31).
+- `notes.csv`: the 38 notes on fairswipe.co (exemptions, sources that differ, city and industry rules, pending changes and more).
+- `sources.csv`: every source cited (105), with its address and the date it was last read.
+- `changelog.csv`: every dated change (38).
 - `data_dictionary.csv`: what each column in each file means, with its type and allowed values.
 - `datapackage.json`: a Frictionless Data descriptor (columns, types, allowed values, table keys, license and notice).
 - `CITATION.cff`: citation details for reference managers.
@@ -56,15 +57,15 @@ The CSV files are UTF-8 with a header row. An empty cell means the column does n
 
 states.json holds the same rows with real numbers, true or false and null. datapackage.json and data_dictionary.csv give every column's type, meaning and allowed values. The tables join in two ways: notes.csv and changelog.csv point to sources.csv through source_id, and primary_source_url in states.csv and card_networks.csv matches url in sources.csv.
 
-## Use It in Claude or ChatGPT
+## Use It in Claude, ChatGPT or Gemini
 
-You can also look up this data with the FairSwipe Connector (https://fairswipe.co/connector). Add https://mcp.fairswipe.co/mcp as a custom connector in Claude or ChatGPT, then ask about a state or a card network. It needs no account or login. The code is at https://github.com/fairswipe/connector.
+You can also look up this data with the FairSwipe Connector (https://fairswipe.co/connector). Add https://mcp.fairswipe.co/mcp as a custom connector in Claude, ChatGPT or Gemini, then ask about a state or a card network. It needs no account or login. The code is at https://github.com/fairswipe/connector.
 
 ## How to Cite
 
-FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.17 (2026-12-24). https://fairswipe.co/data
+FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.18 (2026-12-26). https://fairswipe.co/data
 
-The permanent identifier (DOI) for this version is https://doi.org/10.5281/zenodo.25616145 and it never changes.
+The permanent identifier (DOI) for this version is https://doi.org/10.5281/zenodo.25661181 and it never changes. To link to the newest version, whichever it is, use https://doi.org/10.5281/zenodo.25569427.
 
 Please credit FairSwipe and, where you can, link to https://fairswipe.co/data or the state's page (the canonical_url column). CITATION.cff has the same details for reference managers.
 
@@ -87,13 +88,15 @@ Both columns cover state law and court rulings only. The card networks' rules ap
 
 - The answers cover state law and the card networks' published rules. Federal law, city ordinances and a merchant's processor agreement can add rules. notes.csv covers the federal rules and some large cities.
 - Where FairSwipe found no state statute on credit card surcharges, the summary says so.
-- Most of those summaries also name the statute table kept by the National Conference of State Legislatures (NCSL). FairSwipe uses that table as a secondary check only. It is not a primary source, and it may not reflect recent laws.
+- For those states FairSwipe also checked the statute table kept by the National Conference of State Legislatures (NCSL). It is a secondary check only, and it was last updated in October 2016.
+- Puerto Rico law does not mention cash discounts by name. The Prohibited answer rests on a 2016 court ruling, and the caveat column says so.
 - A court ruling can cover only the merchants who sued. The caveat column says so (California and Texas).
 - Discover's operating regulations are not public, so the Discover row rests on processor documents and its certainty is "See caveat".
 - Rows are checked on different dates. Use each row's last_verified_date, not the release date.
 
 ## Release History
 
+- **6.18** (2026-12-26): Puerto Rico joins the data. It bans surcharges on credit cards and debit cards, and cash discounts there have a new answer, Prohibited, based on a 2016 court ruling. The debit and prepaid answer for American Express is now empty, because its rules do not address it directly. Visa's and Mastercard's refund rules, an Illinois price display law that starts July 1, 2027 and a Colorado letter on sales between businesses are added. The summaries no longer cite a table from the National Conference of State Legislatures that dates from 2016. No state's answer changed.
 - **6.17** (2026-12-24): states.csv and states.json add two columns. notice_basis says whether a state's notice rule comes from state law, Attorney General guidance or the card networks. cash_discount_answer gives the plain cash discount answer each state's page shows. The notes on disclosure_strictness and cap_structure now say how Georgia, Nevada and Tennessee are handled. The README says how to use the data in Claude or ChatGPT. No answer or source changed.
 - **6.16** (2026-12-23): This version has a permanent identifier (DOI), and the dataset is archived on Zenodo. The citation file, the data package and the README carry it. No answer, source or column changed.
 - **6.15** (2026-12-22): LICENSE.md now holds the full text of the Creative Commons Attribution 4.0 license, so data sites can recognize it. What the license covers, by kind of content, moved to a new file, NOTICE.md. The wording of those terms did not change. No answer, source or column changed.
