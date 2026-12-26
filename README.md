@@ -100,17 +100,15 @@ Both columns cover state law and court rulings only. The card networks' rules ap
 - **6.17** (2026-12-24): states.csv and states.json add two columns. notice_basis says whether a state's notice rule comes from state law, Attorney General guidance or the card networks. cash_discount_answer gives the plain cash discount answer each state's page shows. The notes on disclosure_strictness and cap_structure now say how Georgia, Nevada and Tennessee are handled. The README says how to use the data in Claude or ChatGPT. No answer or source changed.
 - **6.16** (2026-12-23): This version has a permanent identifier (DOI), and the dataset is archived on Zenodo. The citation file, the data package and the README carry it. No answer, source or column changed.
 - **6.15** (2026-12-22): LICENSE.md now holds the full text of the Creative Commons Attribution 4.0 license, so data sites can recognize it. What the license covers, by kind of content, moved to a new file, NOTICE.md. The wording of those terms did not change. No answer, source or column changed.
-- **6.14** (2026-12-22): Wording only. The README and the column notes were tightened. No answer, source or column changed.
+- **6.10, 6.12 and 6.14** (2026-12-22): Wording and page design only. No answer, source or column changed.
 - **6.13** (2026-12-22): The dataset has a new name, U.S. Credit Card Surcharge Laws by State. states.csv and states.json add a short_answer column. "N/A" is now written out as "Not applicable". states.json holds numbers, true or false and null. One zip holds every file. No answer or source changed.
-- **6.12** (2026-12-22): No answer, source or file changed. FairSwipe's data and its documentation now live in one place, and every count and version in them is filled in from the data.
 - **6.11** (2026-12-22): Two Mastercard documents join the sources, a note says where Mastercard's rulebook and its registration page differ on notice, and the citation to the Mastercard Rules names the right chapter. No answer changed.
-- **6.10** (2026-12-22): No answer, source or file changed. The page at fairswipe.co/data was redesigned, and the version label follows the Data Kit.
 - **6.9** (2026-12-21): The download adds notes.csv, sources.csv, changelog.csv, data_dictionary.csv, CITATION.cff and SHA256SUMS, and each state row adds FairSwipe's summary, any caveat and the statute text the answer rests on. Notes on exemptions, sources that differ and city rules now end with what they mean for an ordinary merchant. The Discover entry no longer lists a Fiserv source. No answer changed.
-- **6.0 to 6.8** (2026-12-20): The download held states.csv, states.json and card_networks.csv for all 50 states, D.C. and the four major card networks. The version label followed each Data Kit release from 6.0 to 6.8.
+- **6.0 to 6.8** (2026-12-20): The download held states.csv, states.json and card_networks.csv for all 50 states, D.C. and the four major card networks.
 
 ## How the Data Is Checked
 
-Each answer rests on official sources (state statutes, Attorney General guidance, court rulings and the card networks' published rules) and quotes the key passage. Sources are read again on a regular schedule, and substantive changes are dated in changelog.csv. Methodology: https://fairswipe.co/methodology.
+Answers rest on official sources (state statutes, Attorney General guidance, court rulings and the card networks' published rules). The exception is Discover, whose rules are not public, so that row rests on processor documents. Where a state statute or regulation sets the answer, statute_excerpt quotes the key passage. Sources are read again on a regular schedule, and substantive changes are dated in changelog.csv. Methodology: https://fairswipe.co/methodology.
 
 ## License
 
