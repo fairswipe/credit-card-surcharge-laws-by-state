@@ -35,7 +35,7 @@ card_networks.csv,primary_source_url,string,"Where to read that source. It match
 card_networks.csv,last_verified_date,date,When the FairSwipe team last checked the row against its sources. A row can be older than the release date.,
 card_networks.csv,canonical_url,string,The row's page on fairswipe.co.,
 notes.csv,note_id,string,Note identifier.,
-notes.csv,place_code,string,"The state, D.C., card network (VISA, MC, AMEX, DISC) or ALL the note belongs to.",
+notes.csv,place_code,string,"The state, D.C., Puerto Rico, card network (VISA, MC, AMEX, DISC) or ALL the note belongs to.",
 notes.csv,place_name,string,Its name.,
 notes.csv,note_type,string,"What kind of note: government exemption, sources differ, city rule, industry rule, federal law, pending change, cash discount program, or online or business sales.",Government exemption | Sources differ | City rule | Industry rule | Federal law | Pending change | Cash discount program | Online or business sales
 notes.csv,title,string,The note's heading.,
@@ -52,7 +52,7 @@ sources.csv,url,string,Where to read the source (public pages only).,
 sources.csv,last_checked_date,date,When the source was last read.,
 changelog.csv,change_id,string,Change identifier.,
 changelog.csv,change_date,date,When the change took effect or was confirmed.,
-changelog.csv,place_code,string,"The state, D.C., card network (VISA, MC, AMEX, DISC) or ALL the note belongs to.",
+changelog.csv,place_code,string,"The state, D.C., Puerto Rico, card network (VISA, MC, AMEX, DISC) or ALL the note belongs to.",
 changelog.csv,place_name,string,Its name.,
 changelog.csv,change_type,string,"What kind of change: a new law, an amendment, a court ruling, guidance, a network rule update or a verification update.",Enacted | Repealed | Court_Ruling | AG_Rule | Network_Update | Verification_Update
 changelog.csv,headline,string,The change in one line.,

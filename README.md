@@ -1,10 +1,10 @@
-# U.S. Credit Card Surcharge Laws by State (6.18)
+# U.S. Credit Card Surcharge Laws by State (6.19)
 
-An open dataset of U.S. payment acceptance rules for merchants. Version 6.18 covers credit card surcharging and cash discounting in all 50 states, D.C., Puerto Rico and the four major card networks.
+An open dataset of U.S. payment acceptance rules for merchants. Version 6.19 covers credit card surcharging and cash discounting in all 50 states, D.C., Puerto Rico and the four major card networks.
 
-From FairSwipe (FairSwipe.co). Released December 26, 2026. Each row carries its own last_verified_date, and a row can be older than the release. Until version 6.12 this dataset was titled "FairSwipe State Credit Card Surcharge and Cash Discount Rules".
+From FairSwipe (FairSwipe.co). Released December 28, 2026. Each row carries its own last_verified_date, and a row can be older than the release. Until version 6.12 this dataset was titled "FairSwipe State Credit Card Surcharge and Cash Discount Rules".
 
-Visit https://fairswipe.co/data to view the current version of the data, and https://fairswipe.co/states for each state's full answer with its sources.
+Visit https://fairswipe.co/data/surcharge-laws to view the current version of the data, and https://fairswipe.co/states for each state's full answer with its sources.
 
 ## At a Glance (as of December 2026)
 
@@ -38,7 +38,7 @@ One row for each short_answer value (6 of the 21 columns):
 - `card_networks.csv`: one row per card network (4 rows).
 - `notes.csv`: the 38 notes on fairswipe.co (exemptions, sources that differ, city and industry rules, pending changes and more).
 - `sources.csv`: every source cited (105), with its address and the date it was last read.
-- `changelog.csv`: every dated change (38).
+- `changelog.csv`: every dated change (39).
 - `data_dictionary.csv`: what each column in each file means, with its type and allowed values.
 - `datapackage.json`: a Frictionless Data descriptor (columns, types, allowed values, table keys, license and notice).
 - `CITATION.cff`: citation details for reference managers.
@@ -46,14 +46,14 @@ One row for each short_answer value (6 of the 21 columns):
 - `NOTICE.md`: what the license covers, for each kind of content.
 - `SHA256SUMS`: checksums for every file in this release.
 
-All of these files are also in one zip: https://fairswipe.co/data/credit-card-surcharge-laws-by-state.zip
+All of these files are also in one zip: https://fairswipe.co/data/surcharge-laws/credit-card-surcharge-laws-by-state.zip
 
 ## How to Load the Files
 
 The CSV files are UTF-8 with a header row. An empty cell means the column does not apply to that row or holds no value. In Python:
 
     import pandas as pd
-    states = pd.read_csv("https://fairswipe.co/data/states.csv")
+    states = pd.read_csv("https://fairswipe.co/data/surcharge-laws/states.csv")
 
 states.json holds the same rows with real numbers, true or false and null. datapackage.json and data_dictionary.csv give every column's type, meaning and allowed values. The tables join in two ways: notes.csv and changelog.csv point to sources.csv through source_id, and primary_source_url in states.csv and card_networks.csv matches url in sources.csv.
 
@@ -63,11 +63,11 @@ You can also look up this data with the FairSwipe Connector (https://fairswipe.c
 
 ## How to Cite
 
-FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.18 (2026-12-26). https://fairswipe.co/data
+FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.19 (2026-12-28). https://fairswipe.co/data/surcharge-laws
 
-The permanent identifier (DOI) for this version is https://doi.org/10.5281/zenodo.25661181 and it never changes. To link to the newest version, whichever it is, use https://doi.org/10.5281/zenodo.25569427.
+The permanent identifier (DOI) for this version is https://doi.org/10.5281/zenodo.25724339 and it never changes. To link to the newest version, whichever it is, use https://doi.org/10.5281/zenodo.25569427.
 
-Please credit FairSwipe and, where you can, link to https://fairswipe.co/data or the state's page (the canonical_url column). CITATION.cff has the same details for reference managers.
+Please credit FairSwipe and, where you can, link to https://fairswipe.co/data/surcharge-laws or the state's page (the canonical_url column). CITATION.cff has the same details for reference managers.
 
 ## How to Read the Status Fields
 
@@ -96,6 +96,7 @@ Both columns cover state law and court rulings only. The card networks' rules ap
 
 ## Release History
 
+- **6.19** (2026-12-28): The note on Illinois's price display law now explains why the state's page shows January 1, 2027 when the law starts July 1, 2027. The dataset has its own page, fairswipe.co/data/surcharge-laws, with its methodology and changelog, and the files moved there. Every old address still works. The README says that Discover's rules are not public. No answer or column changed.
 - **6.18** (2026-12-26): Puerto Rico joins the data. It bans surcharges on credit cards and debit cards, and cash discounts there have a new answer, Prohibited, based on a 2016 court ruling. The debit and prepaid answer for American Express is now empty, because its rules do not address it directly. Visa's and Mastercard's refund rules, an Illinois price display law that starts July 1, 2027 and a Colorado letter on sales between businesses are added. The summaries no longer cite a table from the National Conference of State Legislatures that dates from 2016. No state's answer changed.
 - **6.17** (2026-12-24): states.csv and states.json add two columns. notice_basis says whether a state's notice rule comes from state law, Attorney General guidance or the card networks. cash_discount_answer gives the plain cash discount answer each state's page shows. The notes on disclosure_strictness and cap_structure now say how Georgia, Nevada and Tennessee are handled. The README says how to use the data in Claude or ChatGPT. No answer or source changed.
 - **6.16** (2026-12-23): This version has a permanent identifier (DOI), and the dataset is archived on Zenodo. The citation file, the data package and the README carry it. No answer, source or column changed.
@@ -108,7 +109,7 @@ Both columns cover state law and court rulings only. The card networks' rules ap
 
 ## How the Data Is Checked
 
-Answers rest on official sources (state statutes, Attorney General guidance, court rulings and the card networks' published rules). The exception is Discover, whose rules are not public, so that row rests on processor documents. Where a state statute or regulation sets the answer, statute_excerpt quotes the key passage. Sources are read again on a regular schedule, and substantive changes are dated in changelog.csv. Methodology: https://fairswipe.co/methodology.
+Answers rest on official sources (state statutes, Attorney General guidance, court rulings and the card networks' published rules). The exception is Discover, whose rules are not public, so that row rests on processor documents. Where a state statute or regulation sets the answer, statute_excerpt quotes the key passage. Sources are read again on a regular schedule, and substantive changes are dated in changelog.csv. Methodology: https://fairswipe.co/data/surcharge-laws/methodology.
 
 ## License
 
