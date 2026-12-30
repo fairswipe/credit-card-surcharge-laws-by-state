@@ -3,11 +3,11 @@
  "name": "fairswipe-surcharge-rules",
  "title": "U.S. Credit Card Surcharge Laws by State",
  "formerTitle": "FairSwipe State Credit Card Surcharge and Cash Discount Rules",
- "version": "6.19",
- "created": "2026-12-28T00:00:00Z",
+ "version": "6.20",
+ "created": "2026-12-30T00:00:00Z",
  "homepage": "https://fairswipe.co/data/surcharge-laws",
- "id": "https://doi.org/10.5281/zenodo.25724339",
- "description": "An open dataset of U.S. payment acceptance rules for merchants. Version 6.19 covers credit card surcharging and cash discounting in all 50 states, D.C., Puerto Rico and the four major card networks.",
+ "id": "https://doi.org/10.5281/zenodo.25807659",
+ "description": "An open dataset of U.S. payment acceptance rules for merchants. Version 6.20 covers credit card surcharging and cash discounting in all 50 states, D.C., Puerto Rico and the four major card networks.",
  "keywords": [
   "credit card surcharge",
   "cash discount",
@@ -35,7 +35,7 @@
   }
  ],
  "notice": "FairSwipe.co's data and its own writing in these files are licensed under CC BY 4.0. The statute_excerpt column quotes state statutes and regulations word for word. That text is government text, not FairSwipe.co's writing, and FairSwipe.co claims no copyright in it. Quotes from card network rules and processor documents are not included in these files. They appear only on fairswipe.co, with FairSwipe.co's commentary. This data is general information, not legal advice. Visa, Mastercard, American Express and Discover are trademarks of their owners; FairSwipe is not affiliated with any of them.",
- "citation": "FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.19 (2026-12-28). https://fairswipe.co/data/surcharge-laws",
+ "citation": "FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.20 (2026-12-30). https://fairswipe.co/data/surcharge-laws",
  "resources": [
   {
    "name": "states",

@@ -1,7 +1,7 @@
 {
  "title": "U.S. Credit Card Surcharge Laws by State",
- "version": "6.19",
- "released": "2026-12-28",
+ "version": "6.20",
+ "released": "2026-12-30",
  "home": "https://fairswipe.co/states",
  "license": "CC-BY-4.0",
  "notice": "This data is general information, not legal advice. The statute_excerpt column quotes state statutes and regulations word for word. That text is government text, not FairSwipe.co's writing, and FairSwipe.co claims no copyright in it.",
@@ -437,10 +437,10 @@
    "summary": "FairSwipe found no Louisiana statute that caps credit card surcharges, so card network rules govern them. Act 751 of 2026, effective August 1, 2026, bars a retail business from imposing a surcharge on a cardholder who pays with a debit card instead of cash, check, credit card or similar means. A cardholder must give written notice and 30 days to cure before suing, and the Attorney General may also enforce the law.",
    "caveat": null,
    "statute_excerpt": "B. In a sale of goods or services, a retail business shall not impose a surcharge on a cardholder who uses a debit card instead of cash, check, credit card, or any other similar means of payment.",
-   "primary_citation": "La. Rev. Stat. § 51:3081 (2026 La. Acts No. 751)",
-   "primary_source_url": "https://legis.la.gov/legis/ViewDocument.aspx?d=1480476",
+   "primary_citation": "La. Rev. Stat. § 51:3091 (2026 La. Acts No. 751)",
+   "primary_source_url": "https://legis.la.gov/legis/Law.aspx?d=322045",
    "effective_date": "2026-08-01",
-   "last_verified_date": "2026-12-19",
+   "last_verified_date": "2026-12-30",
    "canonical_url": "https://fairswipe.co/state/louisiana"
   },
   {
@@ -1199,7 +1199,7 @@
    "primary_citation": "Wyo. Stat. Ann. § 40-14-209",
    "primary_source_url": "https://wyoleg.gov/statutes/compress/title40.pdf",
    "effective_date": null,
-   "last_verified_date": "2026-12-19",
+   "last_verified_date": "2026-12-30",
    "canonical_url": "https://fairswipe.co/state/wyoming"
   }
  ]
