@@ -1,12 +1,12 @@
-# U.S. Credit Card Surcharge Laws by State (6.20)
+# U.S. Credit Card Surcharge Laws by State (6.21)
 
-An open dataset of U.S. payment acceptance rules for merchants. Version 6.20 covers credit card surcharging and cash discounting in all 50 states, D.C., Puerto Rico and the four major card networks.
+An open dataset of U.S. payment acceptance rules for merchants. Version 6.21 covers credit card surcharging and cash discounting in all 50 states, D.C., Puerto Rico and the four major card networks.
 
-From FairSwipe (FairSwipe.co). Released December 30, 2026. Each row carries its own last_verified_date, and a row can be older than the release. Until version 6.12 this dataset was titled "FairSwipe State Credit Card Surcharge and Cash Discount Rules".
+From FairSwipe (FairSwipe.co). Released January 2, 2027. Each row carries its own last_verified_date, and a row can be older than the release. Until version 6.12 this dataset was titled "FairSwipe State Credit Card Surcharge and Cash Discount Rules".
 
 Visit https://fairswipe.co/data/surcharge-laws to view the current version of the data, and https://fairswipe.co/states for each state's full answer with its sources.
 
-## At a Glance (as of December 2026)
+## At a Glance (as of January 2027)
 
 - 3 states and Puerto Rico ban credit card surcharges (Connecticut, Maine, Massachusetts and Puerto Rico).
 - 3 states have a surcharge ban that a court has blocked, in whole or for the merchants who sued (California, Florida and Texas).
@@ -37,8 +37,8 @@ One row for each short_answer value (6 of the 21 columns):
 - `states.json`: the same rows as JSON.
 - `card_networks.csv`: one row per card network (4 rows).
 - `notes.csv`: the 38 notes on fairswipe.co (exemptions, sources that differ, city and industry rules, pending changes and more).
-- `sources.csv`: every source cited (105), with its address and the date it was last read.
-- `changelog.csv`: every dated change (40).
+- `sources.csv`: every source cited (108), with its address and the date it was last read.
+- `changelog.csv`: every dated change (43).
 - `data_dictionary.csv`: what each column in each file means, with its type and allowed values.
 - `datapackage.json`: a Frictionless Data descriptor (columns, types, allowed values, table keys, license and notice).
 - `CITATION.cff`: citation details for reference managers.
@@ -63,9 +63,9 @@ You can also look up this data with the FairSwipe Connector (https://fairswipe.c
 
 ## How to Cite
 
-FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.20 (2026-12-30). https://fairswipe.co/data/surcharge-laws
+FairSwipe. U.S. Credit Card Surcharge Laws by State, version 6.21 (2027-01-02). https://fairswipe.co/data/surcharge-laws
 
-The permanent identifier (DOI) for this version is https://doi.org/10.5281/zenodo.25807659 and it never changes. To link to the newest version, whichever it is, use https://doi.org/10.5281/zenodo.25569427.
+The permanent identifier (DOI) for this version is https://doi.org/10.5281/zenodo.25906845 and it never changes. To link to the newest version, whichever it is, use https://doi.org/10.5281/zenodo.25569427.
 
 Please credit FairSwipe and, where you can, link to https://fairswipe.co/data/surcharge-laws or the state's page (the canonical_url column). CITATION.cff has the same details for reference managers.
 
@@ -96,6 +96,7 @@ Both columns cover state law and court rulings only. The card networks' rules ap
 
 ## Release History
 
+- **6.21** (2027-01-02): Three state summaries gain one sentence each, with its source. Mississippi: a merchant may not add a surcharge when a buyer pays with a state-issued credit, procurement, travel or fuel card. Michigan: the Department of Treasury says a card surcharge is part of the taxable sales price. Utah: the Division of Consumer Protection says a business must tell the customer about any fee or surcharge before the purchase. No answer or column changed.
 - **6.20** (2026-12-30): Louisiana's debit card surcharge rule is now cited at the section number in the state's code, R.S. 51:3091, with the link pointing there. Act 751 of 2026 had numbered it 51:3081. Wyoming's checklist note now says a cash discount of up to 5% is not a credit service charge, which matches the state's summary. The date on "Current as of" now counts notes and sources as well as answers. No answer or column changed.
 - **6.19** (2026-12-28): The note on Illinois's price display law now explains why the state's page shows January 1, 2027 when the law starts July 1, 2027. The dataset has its own page, fairswipe.co/data/surcharge-laws, with its methodology and changelog, and the files moved there. Every old address still works. The README says that Discover's rules are not public. No answer or column changed.
 - **6.18** (2026-12-26): Puerto Rico joins the data. It bans surcharges on credit cards and debit cards, and cash discounts there have a new answer, Prohibited, based on a 2016 court ruling. The debit and prepaid answer for American Express is now empty, because its rules do not address it directly. Visa's and Mastercard's refund rules, an Illinois price display law that starts July 1, 2027 and a Colorado letter on sales between businesses are added. The summaries no longer cite a table from the National Conference of State Legislatures that dates from 2016. No state's answer changed.
